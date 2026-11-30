@@ -1,0 +1,4 @@
+*.pdf
+*.midi
+*.png
+__pycache__/
