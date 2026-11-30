@@ -161,8 +161,8 @@ def calc_range(body, ttag='', root=''):
 
 
 def fmt_note(note, oct, alt):
-    n = note.upper() if oct >= 4 else note.lower()
-    s = n + alt
+    # LilyPond-стандарт: всегда строчные буквы; октавные штрихи через ' и ,
+    s = note.lower() + alt
     if oct > 0:   s += "'" * oct
     elif oct < 0: s += "," * (-oct)
     return s
@@ -281,6 +281,9 @@ def parse_lyvoices(filepath):
         except ValueError: continue
         bs = strip_comments(src[bo + 1:bc])
         info = parse_voice_body(bs, tt, root)
+        # Пропускаем блоки без нот (tagline, composer, текстовые вставки и т.п.)
+        if info['note_count'] == 0:
+            continue
         ln = src[:mt.start()].count('\n') + 1
         blocks.append(VoiceBlock(name=vn, type_tag=tt.strip(), clef_line=info['clef_line'],
                                  note_count=info['note_count'], rest_ratio=info['rest_ratio'],

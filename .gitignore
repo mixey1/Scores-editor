@@ -4,6 +4,8 @@
 __pycache__/
 mozart_k417/
 invention-no8-*.ly
+includes/invention-no8-*-parts.ily
+!includes/invention-no8-F-maj-parts.ily
 ScoreMvtI-*.ly
 test-*
 gen_fix.py
