@@ -2,3 +2,9 @@
 *.midi
 *.png
 __pycache__/
+mozart_k417/
+invention-no8-*.ly
+ScoreMvtI-*.ly
+test-*
+gen_fix.py
+gen_new_func.py
